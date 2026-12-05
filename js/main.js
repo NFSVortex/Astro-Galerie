@@ -13,55 +13,51 @@ const description = document.getElementById("description");
 
 const close = document.getElementById("close");
 
+let currentLightboxRequestId = 0;
+
 function getThumbnail(path) {
-
     const fileName = path.split("/").pop();
-
     return `images/compressed/${fileName}`;
-
 }
 
 async function loadGallery() {
-
     const response = await fetch("data/gallery.json");
     const images = await response.json();
 
-    // Hero-Bild = erstes Bild
+    // Hero-Bild nutzt die komprimierte Version, damit kein riesiges Originalbild beim Start geladen wird
     if (images.length > 0) {
-
         document.getElementById("hero").style.backgroundImage =
-            `url("${images[0].image}")`;
-
+            `url("${getThumbnail(images[0].image)}")`;
     }
 
-    images.forEach(image => {
+    const fragment = document.createDocumentFragment();
 
+    images.forEach((image, index) => {
         const card = document.createElement("div");
         card.className = "card";
 
-card.innerHTML = `
-    <img
-        src="${getThumbnail(image.image)}"
-        alt="${image.title}"
-        loading="lazy"
-        decoding="async">
-    <h3>${image.title}</h3>
-`;
+        // Erste 4 Bilder direkt laden (eager), alle darunter erst beim Scrollen (lazy)
+        const loadingMode = index < 4 ? "eager" : "lazy";
+        const fetchPriority = index < 4 ? 'fetchpriority="high"' : "";
+
+        card.innerHTML = `
+            <img
+                src="${getThumbnail(image.image)}"
+                alt="${image.title}"
+                loading="${loadingMode}"
+                ${fetchPriority}
+                decoding="async">
+            <h3>${image.title}</h3>
+        `;
 
         card.addEventListener("click", () => {
+            const requestId = ++currentLightboxRequestId;
 
             lightbox.style.display = "flex";
             document.body.style.overflow = "hidden";
 
-            lightboxImage.src = "";
-
-                 const fullImage = new Image();
-
-                 fullImage.onload = () => {
-                lightboxImage.src = fullImage.src;
-};
-
-fullImage.src = image.image;
+            // Sofort das bereits geladene Vorschaubild anzeigen (kein weißes/leeres Warten)
+            lightboxImage.src = getThumbnail(image.image);
 
             title.textContent = image.title;
             date.textContent = image.date;
@@ -71,58 +67,55 @@ fullImage.src = image.image;
             exposure.textContent = image.exposure;
             description.textContent = image.description;
 
+            // Hochauflösendes Original im Hintergrund laden und nahtlos austauschen
+            const fullImage = new Image();
+            fullImage.onload = () => {
+                if (requestId === currentLightboxRequestId) {
+                    lightboxImage.src = fullImage.src;
+                }
+            };
+            fullImage.src = image.image;
         });
 
-        galleryContainer.appendChild(card);
-
+        fragment.appendChild(card);
     });
 
+    galleryContainer.appendChild(fragment);
 }
 
 loadGallery();
 
 close.onclick = () => {
-
+    currentLightboxRequestId++;
     lightbox.style.display = "none";
-
     lightbox.classList.remove("mobile-fullscreen");
     document.body.style.overflow = "auto";
     document.body.style.touchAction = "auto";
-}
+};
 
 lightbox.onclick = (event) => {
-
     if (event.target === lightbox) {
-
+        currentLightboxRequestId++;
         lightbox.style.display = "none";
         lightbox.classList.remove("mobile-fullscreen");
         document.body.style.overflow = "auto";
         document.documentElement.style.overflow = "auto";
-
     }
-    };
-fullscreenBtn.addEventListener("click", async (event) => {
+};
 
+fullscreenBtn.addEventListener("click", async (event) => {
     event.stopPropagation();
 
     // Handy
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-
         lightbox.classList.toggle("mobile-fullscreen");
         return;
     }
 
     // PC
     if (!document.fullscreenElement) {
-
         await lightboxImage.requestFullscreen();
-
     } else {
-
         await document.exitFullscreen();
-
     }
-
 });
-
-
