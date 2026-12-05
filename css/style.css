@@ -12,6 +12,7 @@ body{
     font-family:"Poppins",sans-serif;
     background:#070b13;
     color:white;
+    overflow-x:hidden;
 }
 
 /* ================= NAVIGATION ================= */
@@ -162,6 +163,88 @@ section h2{
     font-size:18px;
 }
 
+/* ================= ASTRO-WISSEN ================= */
+
+.knowledge-header {
+    padding: 150px 8% 30px 8%;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.knowledge-header h2 {
+    margin-bottom: 18px;
+}
+
+.knowledge-header .subtitle {
+    color: #d5d5d5;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.knowledge-section {
+    padding-top: 30px;
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.knowledge-card {
+    background: #111827;
+    border-radius: 18px;
+    padding: 32px;
+    border: 1px solid #1d2434;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    transition: .3s;
+}
+
+.knowledge-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+    border-color: #2c3b55;
+}
+
+.knowledge-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #6bbcff;
+}
+
+.knowledge-card p {
+    color: #d5d5d5;
+    line-height: 1.75;
+    font-size: 16px;
+}
+
+.knowledge-media {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #1f293d;
+    background: #0b101b;
+    aspect-ratio: 16 / 10;
+}
+
+.knowledge-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.knowledge-card:hover .knowledge-media img {
+    transform: scale(1.03);
+}
+
 /* ================= FOOTER ================= */
 
 footer{
@@ -246,19 +329,75 @@ footer{
 
 @media (max-width:900px){
     nav{
-        padding:18px 20px;
+        padding:14px 18px;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .logo{
+        font-size:21px;
+        letter-spacing:1px;
+        text-align:center;
+        width:100%;
     }
 
     nav ul{
-        gap:18px;
+        gap:14px;
+        flex-wrap:wrap;
+        justify-content:center;
+        font-size:14px;
+    }
+
+    section{
+        padding:70px 5%;
+    }
+
+    section h2{
+        font-size:28px;
+        margin-bottom:30px;
     }
 
     .overlay h1{
-        font-size:42px;
+        font-size:38px;
     }
 
     .overlay p{
         font-size:18px;
+    }
+
+    /* Galerie & Astro-Wissen mobil 1-spaltig ohne Überbreite */
+    .gallery,
+    .knowledge-grid{
+        grid-template-columns:1fr;
+        gap:22px;
+    }
+
+    .knowledge-header{
+        padding:135px 5% 20px 5%;
+    }
+
+    .knowledge-header .subtitle{
+        font-size:16px;
+    }
+
+    .knowledge-card{
+        padding:22px;
+        gap:18px;
+    }
+
+    .knowledge-card h3{
+        font-size:20px;
+        margin-bottom:10px;
+    }
+
+    .knowledge-card p{
+        font-size:15px;
+        line-height:1.65;
+    }
+
+    .knowledge-media{
+        aspect-ratio:16 / 10;
     }
 
     .lightbox-content{
@@ -393,60 +532,4 @@ footer{
     #rotateHint{
         display: none;
     }
-}
-/* ================= ASTRO-WISSEN ================= */
-
-.knowledge-header {
-    padding: 150px 8% 30px 8%;
-    text-align: center;
-    max-width: 900px;
-    margin: auto;
-}
-
-.knowledge-header h2 {
-    margin-bottom: 18px;
-}
-
-.knowledge-header .subtitle {
-    color: #d5d5d5;
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-.knowledge-section {
-    padding-top: 30px;
-}
-
-.knowledge-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    max-width: 1300px;
-    margin: auto;
-}
-
-.knowledge-card {
-    background: #111827;
-    border-radius: 18px;
-    padding: 32px;
-    border: 1px solid #1d2434;
-    transition: .3s;
-}
-
-.knowledge-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
-    border-color: #2c3b55;
-}
-
-.knowledge-card h3 {
-    font-size: 22px;
-    margin-bottom: 15px;
-    color: #6bbcff;
-}
-
-.knowledge-card p {
-    color: #d5d5d5;
-    line-height: 1.75;
-    font-size: 16px;
 }
