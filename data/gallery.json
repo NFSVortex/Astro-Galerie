@@ -1,4 +1,5 @@
-{
+[
+    {
         "title":"Todtnauberg",
         "image":"images/Todtnauberg.jpg",
         "description":"Dieses schöne Bild zeigt mich und mein Astrofotografie-Setup in Todtnauberg. Dort oben habe ich in einer Nacht den Lagunen und Trifidnebel fotografiert.",
@@ -118,7 +119,6 @@
         "telescope":"Skywatcher 72ED",
         "exposure":"6 Stunden"
     },
-    
     {
         "title":"NGC 1333 – Embryo-Nebel",
         "image":"images/NGC1333.png",
@@ -219,3 +219,5 @@
         "telescope":"Skywatcher 72ED",
         "exposure":"5 Minuten"
     }
+
+]
