@@ -130,39 +130,39 @@
                 <img src="images/Setup.jpg" alt="Mein Astrofotografie-Setup im Einsatz" loading="lazy" decoding="async">
             </figure>
             <div class="setup-overview">
-                <h3>1. Das Equipment – Präzision unter dem Nachthimmel</h3>
+                <h3>1. Das Equipment </h3>
                 <p>
-                    In der Astrofotografie zählt jede Bogensekunde: Selbst kleinste Verwackler oder Ungenauigkeiten bei der Nachführung würden Sterne sofort zu Strichen verziehen. Deshalb besteht mein Setup aus mehreren Komponenten, die exakt aufeinander abgestimmt zusammenarbeiten:
+                     Selbst kleinste Verwackler oder Ungenauigkeiten bei der Nachführung würden Sterne sofort zu Strichen verziehen. Deshalb besteht mein Setup aus mehreren Komponenten:
                 </p>
                 <div class="equipment-list">
                     <div class="equipment-item">
-                        <h4>🔭 Teleskop (z. B. Skywatcher 72ED / Askar 71F)</h4>
+                        <h4>🔭 Teleskop (Skywatcher 72ED)</h4>
                         <p>
-                            Das Teleskop arbeitet im Grunde wie ein extrem lichtstarkes, hochkorrigiertes Teleobjektiv. Spezielle ED- bzw. Apochromat-Linsen sorgen dafür, dass alle Farben des Lichts im selben Brennpunkt landen – so entstehen scharfe Sterne ohne störende Farbsäume bis in die Bildecken.
+                            Das Teleskop arbeitet im Grunde wie ein extrem lichtstarkes, hochkorrigiertes Teleobjektiv. Spezielle ED- bzw. Apochromat-Linsen sorgen dafür, dass alle Farben des Lichts im selben Brennpunkt landen.
                         </p>
                     </div>
                     <div class="equipment-item">
                         <h4>📷 Astrokamera (z. B. ZWO ASI585MC / ASI2600MC Pro)</h4>
                         <p>
-                            Anders als normale Tageslichtkameras besitzen dedizierte Astrokameras keinen Sperrfilter für das tiefrote Wasserstoff-Alpha-Licht von Emissionsnebeln. Gekühlte Modelle wie die ASI2600MC Pro kühlen den Sensor aktiv weit unter die Umgebungstemperatur herunter, wodurch das thermische Sensorrauschen massiv reduziert wird.
+                            Anders als normale Tageslichtkameras besitzen dedizierte Astrokameras keinen Sperrfilter für das tiefrote Wasserstoff-Alpha-Licht von Emissionsnebeln, das sorgt für bessere Sensitivität gegenüber Wasserstoffnebel. Sie ist ebenfalls gekühlt, um das Grundrauschen der Elektronik zu reduzieren.
                         </p>
                     </div>
                     <div class="equipment-item">
                         <h4>⚙️ Parallaktische Montierung</h4>
                         <p>
-                            Da sich die Erde dreht, wandern Sterne scheinbar über den Himmel. Eine parallaktische Montierung wird exakt auf den Himmelspol ausgerichtet und dreht das Teleskop über Motoren mit derselben Geschwindigkeit entgegen der Erdrotation – nur so sind Einzelbelichtungen von mehreren Minuten überhaupt möglich.
+                            Da sich die Erde dreht, wandern Sterne scheinbar über den Himmel. Eine parallaktische Montierung wird exakt auf den Himmelspol ausgerichtet und dreht das Teleskop über Motoren mit derselben Geschwindigkeit entgegen der Erdrotation, nur so sind Einzelbelichtungen von mehreren Minuten überhaupt möglich.
                         </p>
                     </div>
                     <div class="equipment-item">
                         <h4>🎯 Guiding (Leitrohr & Guiding-Kamera)</h4>
                         <p>
-                            Selbst teure Montierungen haben winzige mechanische Ungenauigkeiten in ihren Zahnrädern. Ein kleines zweites Leitrohr mit eigener empfindlicher Guiding-Kamera fixiert deshalb einen Leitstern, misst mehrmals pro Sekunde jede Abweichung im Bruchteil eines Pixels und sendet sofort winzige Korrekturbefehle an die Montierung.
+                            Selbst teure Montierungen haben winzige mechanische Ungenauigkeiten in ihren Zahnrädern. Ein kleines zweites Leitteleskop mit eigener empfindlicher Guiding-Kamera fixiert deshalb einen Leitstern, misst mehrmals pro Sekunde jede Abweichung im Bruchteil eines Pixels und sendet sofort winzige Korrekturbefehle an die Montierung.
                         </p>
                     </div>
                     <div class="equipment-item">
                         <h4>💻 Steuerung & Filter</h4>
                         <p>
-                            Ein Mini-Computer (z. B. ASIAIR oder Laptop) steuert Kamera, Guiding, Fokussierung und Aufnahmesequenzen automatisch durch die Nacht. Je nach Objekt kommen zusätzlich Schmalband- oder Lichtverschmutzungsfilter zum Einsatz, die gezielt das Licht der Nebel durchlassen und künstliches Stadtlicht blockieren.
+                            Ein Mini-Computer (in meinem Fall den ASIAIR) steuert Kamera, Guiding, Fokussierung und Aufnahmesequenzen automatisch durch die Nacht. Je nach Objekt kommen zusätzlich Schmalband- oder Lichtverschmutzungsfilter zum Einsatz, die gezielt das Licht der Nebel durchlassen und künstliches Stadtlicht blockieren, in meinem Fall brauche ich einen UV/IR Sperrfilter, da Sterne in der Wellenlänge besonders hell leuchten und sonst sehr dick auf dem Bild wären.
                         </p>
                     </div>
                 </div>
@@ -173,36 +173,43 @@
         <div class="workflow-grid">
 
             <article class="workflow-card">
-                <span class="step-badge">Schritt 2 · Signal vs. Rauschen</span>
-                <h3>📊 Warum man viele Stunden belichtet (Noise & Stacking)</h3>
-                <p>
-                    Ein einzelnes Foto von einem schwachen Nebel ist extrem verrauscht: Neben den wenigen Photonen aus dem All (dem eigentlichen <strong>Signal</strong>) erzeugt die Kameraelektronik bei jedem Bild ein zufälliges Grundrauschen (<strong>Noise</strong>) – vergleichbar mit dem „Schneegrieseln“ bei Handyfotos im Dunkeln.
-                </p>
-                <p>
-                    Statt einer einzigen extrem langen Aufnahme mache ich deshalb Dutzende oder Hunderte Einzelbilder (sogenannte <em>Lights</em>) von jeweils 2 bis 5 Minuten Dauer, oft über mehrere Nächte hinweg. Beim anschließenden <strong>Stacking</strong> am Computer werden alle Bilder exakt anhand der Sterne übereinandergelegt und gemittelt:
-                </p>
-                <ul>
-                    <li><strong>Das Signal addiert sich:</strong> Der Nebel liegt auf jedem Bild an exakt derselben Stelle und wird immer klarer und kräftiger.</li>
-                    <li><strong>Das Rauschen mittelt sich heraus:</strong> Da Rauschen auf jedem Einzelbild zufällig verteilt ist, gleicht es sich über viele Aufnahmen hinweg aus.</li>
-                    <li><strong>Kalibrierungsbilder (Darks, Flats, Bias):</strong> Zusätzliche Korrekturaufnahmen rechnen Sensorfehler, Hotpixel und Abschattungen (Vignettierung) durch die Optik sauber heraus.</li>
-                </ul>
+                <div class="workflow-content">
+                    <span class="step-badge">Schritt 2 · Signal vs. Rauschen</span>
+                    <h3>📊 Warum man viele Stunden belichtet (Noise & Stacking)</h3>
+                    <p>
+                        Ein einzelnes Foto von einem schwachen Nebel ist extrem verrauscht: Neben den wenigen Photonen aus dem All (dem eigentlichen <strong>Signal</strong>) erzeugt die Kameraelektronik bei jedem Bild ein zufälliges Grundrauschen (<strong>Noise</strong>).
+                    </p>
+                    <p>
+                        Statt einer einzigen extrem langen Aufnahme mache ich deshalb Dutzende oder Hunderte Einzelbilder (sogenannte <em>Lights</em>) von jeweils 2 bis 5 Minuten Dauer, oft über mehrere Nächte hinweg. Beim anschließenden <strong>Stacking</strong> am Computer werden alle Bilder exakt anhand der Sterne übereinandergelegt und gemittelt:
+                    </p>
+                    <ul>
+                        <li><strong>Das Signal addiert sich:</strong> Der Nebel liegt auf jedem Bild an exakt derselben Stelle und wird immer klarer und kräftiger.</li>
+                        <li><strong>Das Rauschen mittelt sich heraus:</strong> Da Rauschen auf jedem Einzelbild zufällig verteilt ist, gleicht es sich über viele Aufnahmen hinweg aus.</li>
+                        <li><strong>Kalibrierungsbilder (Darks, Flats, Bias):</strong> Zusätzliche Korrekturaufnahmen die ich aufnehme rechnen sensorfehler, Hotpixel und Abschattungen (Vignettierung) durch die Optik heraus.</li>
+                    </ul>
+                </div>
+                <figure class="knowledge-media">
+                    <img src="images/noise.png" alt="Beispiel für Bildrauschen (Noise) in der Astrofotografie" loading="lazy" decoding="async">
+                </figure>
             </article>
 
             <article class="workflow-card">
-                <span class="step-badge">Schritt 3 · Vom schwarzen Rohbild zum fertigen Foto</span>
-                <h3>🖥️ Bildbearbeitung: Warum das Rohbild erst komplett schwarz ist</h3>
-                <p>
-                    Wenn man das fertige gestackte Rohbild direkt öffnet, sieht man meistens fast nichts – <strong>nur eine schwarze Fläche mit ein paar hellen Punkten</strong> (den hellsten Sternen). Das ist völlig normal und liegt daran, dass die Kamera die Helligkeitswerte <strong>linear</strong> speichert: Ein heller Stern ist millionenfach heller als ein schwacher Nebel, sodass der Nebel ganz unten im dunkelsten Bereich der Helligkeitsskala liegt.
-                </p>
-                <p>
-                    In der Astro-Bildbearbeitung (z. B. mit PixInsight, Siril oder GraXpert) hole ich diese versteckten Informationen Schritt für Schritt hervor:
-                </p>
-                <ul>
-                    <li><strong>Hintergrund-Extraktion:</strong> Zuerst werden künstliche Helligkeitsverläufe durch Lichtverschmutzung oder Mondlicht aus dem Hintergrund entfernt.</li>
-                    <li><strong>Farbkalibrierung & Entfaltung:</strong> Die Farben werden anhand echter Sternkataloge realistisch kalibriert und feine Details durch Schärfungsalgorithmen (Deconvolution) herausgearbeitet.</li>
-                    <li><strong>Stretching (Strecken):</strong> Der wichtigste Moment – durch nicht-lineares Strecken der Helligkeitskurve werden die dunklen Tonwerte massiv angehoben, ohne dass die hellen Sterne ausbrennen. Plötzlich tauchen aus dem scheinbaren Schwarz die feinen Gas- und Staubstrukturen des Nebels auf.</li>
-                    <li><strong>Feinschliff:</strong> Zum Schluss werden Restrauschen geglättet, Kontraste im Nebel betont und die Sternfarben harmonisch abgestimmt.</li>
-                </ul>
+                <div class="workflow-content">
+                    <span class="step-badge">Schritt 3 · Vom schwarzen Rohbild zum fertigen Foto</span>
+                    <h3>🖥️ Bildbearbeitung: Warum das Rohbild erst komplett schwarz ist</h3>
+                    <p>
+                        Wenn man das fertige gestackte Rohbild direkt öffnet, sieht man meistens fast nichts – <strong>nur eine schwarze Fläche mit ein paar hellen Punkten</strong> (den hellsten Sternen). Das ist völlig normal und liegt daran, dass die Kamera die Helligkeitswerte <strong>linear</strong> speichert: Ein heller Stern ist millionenfach heller als ein schwacher Nebel, sodass der Nebel ganz unten im dunkelsten Bereich der Helligkeitsskala liegt.
+                    </p>
+                    <p>
+                        In der Astro-Bildbearbeitung (ich nutze Siril und diverse seperate Programme) hole ich diese versteckten Informationen Schritt für Schritt hervor:
+                    </p>
+                    <ul>
+                        <li><strong>Hintergrund-Extraktion:</strong> Zuerst werden künstliche Helligkeitsverläufe durch Lichtverschmutzung oder Mondlicht aus dem Hintergrund entfernt.</li>
+                        <li><strong>Farbkalibrierung & Entfaltung:</strong> Die Farben werden anhand echter Sternkataloge realistisch kalibriert und feine Details durch Schärfungsalgorithmen (Deconvolution) herausgearbeitet.</li>
+                        <li><strong>Stretching (Strecken):</strong> Der wichtigste Moment – durch nicht-lineares Strecken der Helligkeitskurve werden die dunklen Tonwerte massiv angehoben, ohne dass die hellen Sterne ausbrennen. </li>
+                        <li><strong>Feinschliff:</strong> Zum Schluss werden Restrauschen geglättet, Kontraste im Nebel betont und die Sternfarben harmonisch abgestimmt.</li>
+                    </ul>
+                </div>
             </article>
 
         </div>
