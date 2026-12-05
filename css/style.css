@@ -166,24 +166,78 @@ section h2{
 /* ================= ASTRO-WISSEN ================= */
 
 .knowledge-header {
-    padding: 150px 8% 30px 8%;
+    padding: 150px 8% 40px 8%;
     text-align: center;
-    max-width: 900px;
+    max-width: 950px;
     margin: auto;
 }
 
-.knowledge-header h2 {
+.knowledge-header h1 {
+    font-size: 46px;
     margin-bottom: 18px;
+    line-height: 1.2;
 }
 
 .knowledge-header .subtitle {
     color: #d5d5d5;
     font-size: 18px;
     line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.knowledge-jump-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.knowledge-jump-links a {
+    text-decoration: none;
+    color: white;
+    background: #111827;
+    border: 1px solid #2b3852;
+    padding: 11px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.knowledge-jump-links a:hover {
+    background: #6bbcff;
+    color: #070b13;
+    border-color: #6bbcff;
 }
 
 .knowledge-section {
-    padding-top: 30px;
+    padding-top: 55px;
+    padding-bottom: 75px;
+    scroll-margin-top: 90px;
+}
+
+.section-intro {
+    max-width: 850px;
+    margin: 0 auto 45px auto;
+    text-align: center;
+}
+
+.section-intro h2 {
+    margin-bottom: 16px;
+}
+
+.section-intro p {
+    color: #cfd6e3;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.section-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #253047, transparent);
+    max-width: 1200px;
+    margin: 10px auto;
 }
 
 .knowledge-grid {
@@ -214,7 +268,7 @@ section h2{
 
 .knowledge-card h3 {
     font-size: 22px;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
     color: #6bbcff;
 }
 
@@ -243,6 +297,140 @@ section h2{
 
 .knowledge-card:hover .knowledge-media img {
     transform: scale(1.03);
+}
+
+/* Setup Showcase & Equipment */
+.setup-showcase {
+    max-width: 1300px;
+    margin: 0 auto 36px auto;
+    background: #111827;
+    border: 1px solid #1d2434;
+    border-radius: 20px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.setup-image-wrapper {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #222d42;
+    background: #0b101b;
+    position: sticky;
+    top: 110px;
+}
+
+.setup-image-wrapper img {
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: cover;
+    display: block;
+}
+
+.setup-overview h3 {
+    font-size: 25px;
+    color: #6bbcff;
+    margin-bottom: 14px;
+}
+
+.setup-overview > p {
+    color: #d5d5d5;
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 24px;
+}
+
+.equipment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.equipment-item {
+    background: #0b101b;
+    border: 1px solid #1d2638;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.equipment-item h4 {
+    font-size: 17px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.equipment-item p {
+    color: #c7cfde;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* Workflow: Noise & Bildbearbeitung */
+.workflow-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.workflow-card {
+    background: #111827;
+    border: 1px solid #1d2434;
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.step-badge {
+    align-self: flex-start;
+    background: rgba(107, 188, 255, 0.14);
+    color: #6bbcff;
+    border: 1px solid rgba(107, 188, 255, 0.35);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.workflow-card h3 {
+    font-size: 24px;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+.workflow-card p {
+    color: #d5d5d5;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.workflow-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.workflow-card li {
+    background: #0b101b;
+    border-left: 3px solid #6bbcff;
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    color: #cfd6e3;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.workflow-card li strong {
+    color: #ffffff;
 }
 
 /* ================= FOOTER ================= */
@@ -350,12 +538,12 @@ footer{
     }
 
     section{
-        padding:70px 5%;
+        padding:60px 5%;
     }
 
     section h2{
         font-size:28px;
-        margin-bottom:30px;
+        margin-bottom:24px;
     }
 
     .overlay h1{
@@ -368,22 +556,52 @@ footer{
 
     /* Galerie & Astro-Wissen mobil 1-spaltig ohne Überbreite */
     .gallery,
-    .knowledge-grid{
+    .knowledge-grid,
+    .setup-showcase,
+    .workflow-grid{
         grid-template-columns:1fr;
         gap:22px;
     }
 
     .knowledge-header{
-        padding:135px 5% 20px 5%;
+        padding:135px 5% 24px 5%;
+    }
+
+    .knowledge-header h1{
+        font-size:30px;
     }
 
     .knowledge-header .subtitle{
-        font-size:16px;
+        font-size:15px;
     }
 
-    .knowledge-card{
+    .knowledge-jump-links a{
+        font-size:14px;
+        padding:9px 18px;
+    }
+
+    .section-intro{
+        margin-bottom:28px;
+    }
+
+    .section-intro p{
+        font-size:15px;
+    }
+
+    .knowledge-card,
+    .setup-showcase,
+    .workflow-card{
         padding:22px;
         gap:18px;
+    }
+
+    .setup-image-wrapper{
+        position:static;
+    }
+
+    .setup-overview h3,
+    .workflow-card h3{
+        font-size:21px;
     }
 
     .knowledge-card h3{
@@ -391,9 +609,25 @@ footer{
         margin-bottom:10px;
     }
 
-    .knowledge-card p{
+    .knowledge-card p,
+    .setup-overview > p,
+    .workflow-card p{
         font-size:15px;
         line-height:1.65;
+    }
+
+    .equipment-item{
+        padding:15px 16px;
+    }
+
+    .equipment-item h4{
+        font-size:16px;
+    }
+
+    .equipment-item p,
+    .workflow-card li{
+        font-size:14px;
+        line-height:1.6;
     }
 
     .knowledge-media{
