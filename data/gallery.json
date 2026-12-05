@@ -60,6 +60,16 @@
         "exposure":"7,5 Stunden"
     },
     {
+        "title":"IC 1318 – Butterfly-Nebel",
+        "image":"images/butterfly.png",
+        "description":"Der Butterfly-Nebel (auch Schmetterlingsnebel genannt) ist ein riesiger Emissionsnebel im Sternbild Schwan, direkt in der Nähe des hellen Sterns Sadr. Er ist circa 4000 bis 5000 Lichtjahre entfernt und erstreckt sich über rund 100 Lichtjahre am Himmel. Wie bei vielen Emissionsnebeln wird das Gas durch die energiereiche Strahlung junger, heißer Sterne zum Leuchten angeregt, während sich dunkle Staubstrukturen wie feine Adern durch den Nebel ziehen. Da er in einer dichten Region der Milchstraße liegt, wimmelt es auf dem Bild nur so vor Sternen.",
+        "date":"27.7.26",
+        "location":"",
+        "camera":"ZWO 585 Mc",
+        "telescope":"Skywatcher 72ED",
+        "exposure":"4 Stunden"
+    },
+    {
         "title":"M8&M20 – Lagunen- und Trifidnebel",
         "image":"images/Lagoon.png",
         "description":"Der Lagunennebel und der Trifidnebel gehören zu den schönsten Sommerobjekten am Himmel. Beide liegen im Sternbild Schütze und sind nur ca. 1,5 Grad voneinander entfernt, weshalb ich sie beide fotografiert habe. Der Lagunennebel links ist ein Emissionsnebel mit Reflexionsnebelanteilen, er ist ca. 4000 Lichtjahre von uns entfernt und hat einen großen Durchmesser von 110 Lichtjahren. In ihm befindet sich der junge Sternhaufen NGC 6530. Er wurde 1654 vom italienischen Astronomen Giovanni Battista Hodierna beschrieben. Er ist an wenig lichtverschmutzten Orten, wenn man weiß wonach man suchen muss, mit dem bloßen Auge sichtbar. Der Trifidnebel rechts ist ein Emissions-, Reflexions- und Dunkelnebel der circa 5200 Lichtjahre von uns entfernt ist. Er hat einen Durchmesser von circa 40 Lichtjahren und ist einzigartig, da er drei verschiedene Nebeltypen in einem vereint. Das rote ist der Emissionsnebel, das blaue der Reflexionsnebel und das schwarze der Dunkelnebel. Entdeckt wurde er von Charles Messier 1764.",
@@ -218,6 +228,16 @@
         "camera":"Canon 1200D",
         "telescope":"Skywatcher 72ED",
         "exposure":"5 Minuten"
+    },
+    {
+        "title":"Partielle Sonnenfinsternis",
+        "image":"images/sonnenfinsternis.jpg",
+        "description":"Sonnenfinsternis 12/08/26 In diesem Jahr war eine der spektakulärsten astronomischen Ereignisse die es gibt. Eine Sonnenfinsternis die im Süden Deutschlands einen Bedeckungsgrad von 90% erreichte. Bei einer Sonnenfinsternis schiebt sich der Neumond vor die Sonne und sorgt für einen eindrucksvollen Schatten, der merklich das Licht verdunkelt. Es ist immer spannend bei einer dabei zu sein, besonders wenn sie so stark ist. Der Wind nimmt zu, es wird plötzlich still, es wird dunkler obwohl die Sonne noch am Himmel steht, Schatten werden schärfer... ",
+        "date":"12.8.26",
+        "location":"Gersbach",
+        "camera":"ZWO 585 Mc",
+        "telescope":"Skywatcher 72ED",
+        "exposure":""
     }
 
 ]
