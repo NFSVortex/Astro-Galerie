@@ -130,6 +130,8 @@ section h2{
     overflow:hidden;
     cursor:pointer;
     transition:.3s;
+    content-visibility:auto;
+    contain-intrinsic-size: 320px 330px;
 }
 
 .card:hover{
@@ -258,6 +260,8 @@ section h2{
     justify-content: space-between;
     gap: 24px;
     transition: .3s;
+    content-visibility: auto;
+    contain-intrinsic-size: 340px 520px;
 }
 
 .knowledge-card:hover {

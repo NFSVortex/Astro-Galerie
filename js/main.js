@@ -14,10 +14,19 @@ const description = document.getElementById("description");
 const close = document.getElementById("close");
 
 let currentLightboxRequestId = 0;
+const preloadedFullImages = new Set();
 
 function getThumbnail(path) {
     const fileName = path.split("/").pop();
     return `images/compressed/${fileName}`;
+}
+
+function preloadFullImage(src) {
+    if (preloadedFullImages.has(src)) return;
+    preloadedFullImages.add(src);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
 }
 
 async function loadGallery() {
@@ -44,11 +53,18 @@ async function loadGallery() {
             <img
                 src="${getThumbnail(image.image)}"
                 alt="${image.title}"
+                width="600"
+                height="260"
                 loading="${loadingMode}"
                 ${fetchPriority}
                 decoding="async">
             <h3>${image.title}</h3>
         `;
+
+        // Schritt 4: Vollbild sanft im Hintergrund vorladen, sobald der Mauszeiger über der Karte liegt
+        card.addEventListener("pointerenter", () => {
+            preloadFullImage(image.image);
+        }, { once: true });
 
         card.addEventListener("click", () => {
             const requestId = ++currentLightboxRequestId;
@@ -70,6 +86,7 @@ async function loadGallery() {
             // Hochauflösendes Original im Hintergrund laden und nahtlos austauschen
             const fullImage = new Image();
             fullImage.onload = () => {
+                preloadedFullImages.add(image.image);
                 if (requestId === currentLightboxRequestId) {
                     lightboxImage.src = fullImage.src;
                 }
