@@ -59,7 +59,7 @@ nav a:hover{
 /* ================= HERO ================= */
 
 #hero{
-    height:100vh;
+    min-height:100vh;
     background:url("../images/compressed/cygnus-wall.jpg") center center/cover;
     display:flex;
     justify-content:center;
@@ -68,14 +68,14 @@ nav a:hover{
 
 .overlay{
     width:100%;
-    height:100%;
+    min-height:100vh;
     background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75));
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:20px;
+    padding:105px 20px 48px 20px;
 }
 
 .overlay h1{
@@ -88,6 +88,14 @@ nav a:hover{
     font-size:24px;
     color:#ddd;
     margin-bottom:40px;
+    max-width:960px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
 }
 
 .overlay a{
@@ -102,6 +110,20 @@ nav a:hover{
 .overlay a:hover{
     background:white;
     color:#111;
+}
+
+.overlay .hero-help-btn{
+    font-size:15px;
+    padding:11px 28px;
+    border-color:rgba(255,255,255,.55);
+    color:#e2e8f0;
+    background:rgba(17, 24, 39, 0.45);
+}
+
+.overlay .hero-help-btn:hover{
+    background:white;
+    color:#111;
+    border-color:white;
 }
 
 /* ================= SECTIONS ================= */
@@ -529,23 +551,48 @@ footer{
 
 @media (max-width:900px){
     nav{
-        padding:14px 18px;
+        padding:12px 14px;
         flex-wrap:wrap;
         justify-content:center;
-        gap:10px;
+        gap:8px;
     }
 
     .logo{
-        font-size:21px;
+        font-size:20px;
         letter-spacing:1px;
         text-align:center;
         width:100%;
     }
 
     nav ul{
-        gap:14px;
+        gap:10px 12px;
         flex-wrap:wrap;
         justify-content:center;
+        font-size:13px;
+    }
+
+    .overlay{
+        padding:110px 16px 36px 16px;
+    }
+
+    .overlay h1{
+        font-size:34px;
+        line-height:1.2;
+    }
+
+    .overlay p{
+        font-size:16px;
+        line-height:1.55;
+        margin-bottom:26px;
+    }
+
+    .overlay a{
+        padding:12px 28px;
+        font-size:15px;
+    }
+
+    .overlay .hero-help-btn{
+        padding:10px 22px;
         font-size:14px;
     }
 
@@ -558,15 +605,6 @@ footer{
         margin-bottom:24px;
     }
 
-    .overlay h1{
-        font-size:38px;
-    }
-
-    .overlay p{
-        font-size:18px;
-    }
-
-    /* Galerie & Astro-Wissen mobil 1-spaltig ohne Überbreite */
     .gallery,
     .knowledge-grid,
     .setup-showcase,
@@ -646,23 +684,33 @@ footer{
         aspect-ratio:16 / 10;
     }
 
+    #lightbox{
+        padding:20px 14px;
+    }
+
     .lightbox-content{
         flex-direction:column;
+        gap:18px;
     }
 
     #lightbox img{
-        width:70%;
-        max-height:90vh;
+        width:100%;
+        max-height:48vh;
         object-fit:contain;
         border-radius:12px;
     }
 
     .details{
         width:100%;
-        max-height:45vh;
+        max-height:42vh;
         overflow-y:auto;
         -webkit-overflow-scrolling:touch;
         padding-right:6px;
+    }
+
+    .details h2{
+        font-size:24px;
+        margin-bottom:14px;
     }
 
     .mobile-fullscreen{
@@ -694,7 +742,6 @@ footer{
         object-fit:contain;
     }
 
-    /* Schließen-Button über dem Bild */
     .mobile-fullscreen #close{
         position:fixed;
         top:20px;
@@ -703,7 +750,6 @@ footer{
         z-index:10004;
     }
 
-    /* Vollbild-Button über dem Bild */
     .mobile-fullscreen #fullscreenBtn{
         position:fixed;
         bottom:20px;
@@ -720,14 +766,12 @@ footer{
         z-index:10004;
     }
 
-    /* Hinweis über dem Vollbild-Button */
     .mobile-fullscreen #rotateHint{
         bottom:105px;
         right:20px;
         z-index:10003;
     }
 
-    /* Vollbildbutton unten rechts */
     #fullscreenBtn{
         position:fixed;
         bottom:20px;
@@ -749,7 +793,6 @@ footer{
     display: none;
 }
 
-/* Hinweis nur auf Handys im Hochformat */
 @media (max-width: 900px) and (orientation: portrait){
     #rotateHint{
         display:block;
@@ -772,59 +815,9 @@ footer{
     }
 }
 
-/* Sonst immer ausblenden */
 @media (min-width: 901px),
        (max-width: 900px) and (orientation: landscape){
     #rotateHint{
         display: none;
-    }
-}
-/* ================= SCHNELL-HILFE OBEN RECHTS ================= */
-.top-quick-help{
-    position:fixed;
-    top:82px;
-    right:60px;
-    z-index:999;
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    gap:6px;
-}
-
-.top-quick-help-btn{
-    text-decoration:none;
-    color:white;
-    background:rgba(17, 24, 39, 0.92);
-    border:1px solid #2b3852;
-    padding:8px 16px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:500;
-    transition:.2s;
-    backdrop-filter:blur(8px);
-}
-
-.top-quick-help-btn:hover{
-    background:#6bbcff;
-    color:#070b13;
-    border-color:#6bbcff;
-}
-
-.top-quick-gallery-link{
-    text-decoration:none;
-    color:#cfd6e3;
-    font-size:13px;
-    padding-right:6px;
-    transition:.2s;
-}
-
-.top-quick-gallery-link:hover{
-    color:#6bbcff;
-}
-
-@media (max-width:900px){
-    .top-quick-help{
-        top:96px;
-        right:16px;
     }
 }

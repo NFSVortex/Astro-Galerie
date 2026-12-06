@@ -33,7 +33,6 @@ async function loadGallery() {
     const response = await fetch("data/gallery.json");
     const images = await response.json();
 
-    // Hero-Bild nutzt die komprimierte Version, damit kein riesiges Originalbild beim Start geladen wird
     if (images.length > 0) {
         document.getElementById("hero").style.backgroundImage =
             `url("${getThumbnail(images[0].image)}")`;
@@ -45,7 +44,6 @@ async function loadGallery() {
         const card = document.createElement("div");
         card.className = "card";
 
-        // Erste 4 Bilder direkt laden (eager), alle darunter erst beim Scrollen (lazy)
         const loadingMode = index < 4 ? "eager" : "lazy";
         const fetchPriority = index < 4 ? 'fetchpriority="high"' : "";
 
@@ -61,7 +59,6 @@ async function loadGallery() {
             <h3>${image.title}</h3>
         `;
 
-        // Schritt 4: Vollbild sanft im Hintergrund vorladen, sobald der Mauszeiger über der Karte liegt
         card.addEventListener("pointerenter", () => {
             preloadFullImage(image.image);
         }, { once: true });
@@ -72,7 +69,6 @@ async function loadGallery() {
             lightbox.style.display = "flex";
             document.body.style.overflow = "hidden";
 
-            // Sofort das bereits geladene Vorschaubild anzeigen (kein weißes/leeres Warten)
             lightboxImage.src = getThumbnail(image.image);
 
             title.textContent = image.title;
@@ -83,7 +79,6 @@ async function loadGallery() {
             exposure.textContent = image.exposure;
             description.textContent = image.description;
 
-            // Hochauflösendes Original im Hintergrund laden und nahtlos austauschen
             const fullImage = new Image();
             fullImage.onload = () => {
                 preloadedFullImages.add(image.image);
@@ -123,13 +118,11 @@ lightbox.onclick = (event) => {
 fullscreenBtn.addEventListener("click", async (event) => {
     event.stopPropagation();
 
-    // Handy
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
         lightbox.classList.toggle("mobile-fullscreen");
         return;
     }
 
-    // PC
     if (!document.fullscreenElement) {
         await lightboxImage.requestFullscreen();
     } else {
