@@ -248,6 +248,16 @@
         "camera":"ZWO 585 Mc",
         "telescope":"Skywatcher 72ED",
         "exposure":""
+    },
+    {
+        "title":"Collinder 399 – Coathanger Cluster",
+        "image":"images/coathanger.png",
+        "description":"Der Coathanger Cluster (auch Kleiderbügel oder Brocchi's Cluster genannt, katalogisiert als Collinder 399) ist ein auffälliger Asterismus im Sternbild Fuchs (Vulpecula), nahe der Grenze zum Pfeil und südlich von Albireo im Sommerdreieck. Es handelt sich dabei nicht um einen echten, gravitativ gebundenen Sternhaufen, sondern um eine zufällige Anordnung von Sternen in verschiedenen Entfernungen – die hellsten Mitglieder liegen meist im Bereich von rund 235 bis über 1.700 Lichtjahren von uns entfernt. Sechs helle Sterne bilden eine gerade Linie und vier weitere den Haken, sodass die Form eines Kleiderbügels entsteht, der unter dunklem Himmel schon mit bloßem Auge oder im Fernglas gut erkennbar ist. Beschrieben wurde die Gruppe bereits um das Jahr 964 vom persischen Astronomen Abd ar-Rahman as-Sufi, während der Name Coathanger auf den Amateurastronomen D. F. Brocchi zurückgeht und der Eintrag im Katalog von Per Collinder 1931 erfolgte.",
+        "date":"9.9.26",
+        "location":"",
+        "camera":"ZWO 585 Mc",
+        "telescope":"Skywatcher 72ED",
+        "exposure":"20 minuten"
     }
 
 ]
