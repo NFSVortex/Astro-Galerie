@@ -1,5 +1,6 @@
 const galleryContainer = document.getElementById("galleryContainer");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
+const exitFullscreenBtn = document.getElementById("exitFullscreenBtn");
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 
@@ -34,6 +35,19 @@ let pinchCenterY = 0;
 let panStartX = 0;
 let panStartY = 0;
 let lastTapTime = 0;
+
+function isMobileDevice() {
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 900;
+}
+
+function exitMobileFullscreen() {
+    lightbox.classList.remove("mobile-fullscreen");
+    if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+    }
+}
 
 function clampPan() {
     if (scale <= 1) {
@@ -206,6 +220,7 @@ async function loadGallery() {
 
             resetImageZoom(false);
             lightbox.style.display = "flex";
+            lightbox.classList.remove("mobile-fullscreen");
             document.body.style.overflow = "hidden";
 
             lightboxImage.src = getThumbnail(image.image);
@@ -239,8 +254,8 @@ loadGallery();
 close.onclick = () => {
     currentLightboxRequestId++;
     resetImageZoom(false);
+    exitMobileFullscreen();
     lightbox.style.display = "none";
-    lightbox.classList.remove("mobile-fullscreen");
     document.body.style.overflow = "auto";
     document.body.style.touchAction = "auto";
 };
@@ -249,8 +264,8 @@ lightbox.onclick = (event) => {
     if (event.target === lightbox) {
         currentLightboxRequestId++;
         resetImageZoom(false);
+        exitMobileFullscreen();
         lightbox.style.display = "none";
-        lightbox.classList.remove("mobile-fullscreen");
         document.body.style.overflow = "auto";
         document.documentElement.style.overflow = "auto";
     }
@@ -259,8 +274,19 @@ lightbox.onclick = (event) => {
 fullscreenBtn.addEventListener("click", async (event) => {
     event.stopPropagation();
 
-    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        lightbox.classList.toggle("mobile-fullscreen");
+    if (isMobileDevice()) {
+        const entering = !lightbox.classList.contains("mobile-fullscreen");
+        if (entering) {
+            lightbox.classList.add("mobile-fullscreen");
+            if (lightbox.requestFullscreen) {
+                lightbox.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+            } else if (lightbox.webkitRequestFullscreen) {
+                lightbox.webkitRequestFullscreen();
+            }
+        } else {
+            resetImageZoom(false);
+            exitMobileFullscreen();
+        }
         return;
     }
 
@@ -268,5 +294,19 @@ fullscreenBtn.addEventListener("click", async (event) => {
         await lightboxImage.requestFullscreen();
     } else {
         await document.exitFullscreen();
+    }
+});
+
+if (exitFullscreenBtn) {
+    exitFullscreenBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        resetImageZoom(false);
+        exitMobileFullscreen();
+    });
+}
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && isMobileDevice() && lightbox.classList.contains("mobile-fullscreen")) {
+        lightbox.classList.remove("mobile-fullscreen");
     }
 });
