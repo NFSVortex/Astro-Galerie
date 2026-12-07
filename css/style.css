@@ -505,6 +505,9 @@ footer{
     max-height:90vh;
     object-fit:contain;
     border-radius:12px;
+    touch-action:none;
+    transform-origin:center center;
+    will-change:transform;
 }
 
 .details{
@@ -528,10 +531,6 @@ footer{
     top:20px;
     font-size:55px;
     cursor:pointer;
-}
-
-#exitFullscreenBtn{
-    display:none;
 }
 
 /* ================= HANDY ================= */
@@ -719,17 +718,13 @@ footer{
 
     .mobile-fullscreen{
         padding:0 !important;
-        background:#000 !important;
-        overflow:hidden !important;
-        min-height:100lvh !important;
-        height:100lvh !important;
     }
 
     .mobile-fullscreen .lightbox-content{
         position:fixed;
         inset:0;
         width:100vw;
-        height:100lvh;
+        height:100vh;
         display:flex;
         justify-content:center;
         align-items:center;
@@ -738,11 +733,8 @@ footer{
         max-width:none;
     }
 
-    .mobile-fullscreen .details,
-    .mobile-fullscreen #close,
-    .mobile-fullscreen #fullscreenBtn,
-    .mobile-fullscreen #rotateHint{
-        display:none !important;
+    .mobile-fullscreen .details{
+        display:none;
     }
 
     .mobile-fullscreen #lightbox-image{
@@ -750,28 +742,37 @@ footer{
         height:100%;
         max-width:100%;
         max-height:100%;
-        border-radius:0;
         object-fit:contain;
     }
 
-    /* Kleines Kreuz oben rechts zum Verlassen des mobilen Vollbilds */
-    .mobile-fullscreen #exitFullscreenBtn{
+    .mobile-fullscreen #close{
+        position:fixed;
+        top:20px;
+        right:20px;
+        font-size:48px;
+        z-index:10004;
+    }
+
+    .mobile-fullscreen #fullscreenBtn{
+        position:fixed;
+        bottom:20px;
+        right:20px;
+        top:auto;
+        left:auto;
+        width:56px;
+        height:56px;
+        padding:0;
         display:flex;
         justify-content:center;
         align-items:center;
-        position:fixed;
-        top:max(14px, env(safe-area-inset-top));
-        right:max(14px, env(safe-area-inset-right));
-        width:36px;
-        height:36px;
-        border:1px solid rgba(255,255,255,0.35);
         border-radius:50%;
-        background:rgba(0,0,0,0.65);
-        color:#ffffff;
-        font-size:22px;
-        line-height:1;
-        cursor:pointer;
-        z-index:10005;
+        z-index:10004;
+    }
+
+    .mobile-fullscreen #rotateHint{
+        bottom:105px;
+        right:20px;
+        z-index:10003;
     }
 
     #fullscreenBtn{
