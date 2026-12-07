@@ -36,16 +36,37 @@ let panStartX = 0;
 let panStartY = 0;
 let lastTapTime = 0;
 
-function isMobileDevice() {
-    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 900;
+function isTouchOrTabletDevice() {
+    const hasTouch = navigator.maxTouchPoints > 0 || "ontouchstart" in window;
+    const isAppleMobile = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroidMobile = /Android/i.test(navigator.userAgent);
+    return (hasTouch && (isAppleMobile || isAndroidMobile)) || window.innerWidth <= 900;
 }
 
-function exitMobileFullscreen() {
-    lightbox.classList.remove("mobile-fullscreen");
-    if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
+function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+async function exitAnyFullscreen() {
+    if (lightbox) {
+        lightbox.classList.remove("mobile-fullscreen");
+    }
+    if (lightboxImage) {
+        lightboxImage.classList.remove("ipad-fullscreen-img");
+    }
+
+    const fsEl = getFullscreenElement();
+    if (fsEl) {
+        try {
+            if (document.exitFullscreen) {
+                await document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        } catch (_) {
+            // Ignorieren, falls Browser Fullscreen bereits beendet hat
+        }
     }
 }
 
@@ -251,20 +272,20 @@ async function loadGallery() {
 
 loadGallery();
 
-close.onclick = () => {
+close.onclick = async () => {
     currentLightboxRequestId++;
     resetImageZoom(false);
-    exitMobileFullscreen();
+    await exitAnyFullscreen();
     lightbox.style.display = "none";
     document.body.style.overflow = "auto";
     document.body.style.touchAction = "auto";
 };
 
-lightbox.onclick = (event) => {
+lightbox.onclick = async (event) => {
     if (event.target === lightbox) {
         currentLightboxRequestId++;
         resetImageZoom(false);
-        exitMobileFullscreen();
+        await exitAnyFullscreen();
         lightbox.style.display = "none";
         document.body.style.overflow = "auto";
         document.documentElement.style.overflow = "auto";
@@ -273,40 +294,58 @@ lightbox.onclick = (event) => {
 
 fullscreenBtn.addEventListener("click", async (event) => {
     event.stopPropagation();
+    resetImageZoom(false);
 
-    if (isMobileDevice()) {
+    if (isTouchOrTabletDevice()) {
         const entering = !lightbox.classList.contains("mobile-fullscreen");
         if (entering) {
             lightbox.classList.add("mobile-fullscreen");
-            if (lightbox.requestFullscreen) {
-                lightbox.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
-            } else if (lightbox.webkitRequestFullscreen) {
-                lightbox.webkitRequestFullscreen();
+            try {
+                if (lightbox.requestFullscreen) {
+                    await lightbox.requestFullscreen({ navigationUI: "hide" });
+                } else if (lightbox.webkitRequestFullscreen) {
+                    lightbox.webkitRequestFullscreen();
+                }
+            } catch (_) {
+                // Auf manchen iPadOS-Versionen bleibt CSS-Vollbild als Fallback aktiv
             }
         } else {
-            resetImageZoom(false);
-            exitMobileFullscreen();
+            await exitAnyFullscreen();
         }
         return;
     }
 
-    if (!document.fullscreenElement) {
-        await lightboxImage.requestFullscreen();
-    } else {
-        await document.exitFullscreen();
+    try {
+        if (!getFullscreenElement()) {
+            if (lightboxImage.requestFullscreen) {
+                await lightboxImage.requestFullscreen();
+            } else if (lightboxImage.webkitRequestFullscreen) {
+                lightboxImage.webkitRequestFullscreen();
+            }
+        } else {
+            await exitAnyFullscreen();
+        }
+    } catch (_) {
+        // Fallback falls Fullscreen blockiert wird
     }
 });
 
 if (exitFullscreenBtn) {
-    exitFullscreenBtn.addEventListener("click", (event) => {
+    exitFullscreenBtn.addEventListener("click", async (event) => {
         event.stopPropagation();
         resetImageZoom(false);
-        exitMobileFullscreen();
+        await exitAnyFullscreen();
     });
 }
 
 document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement && isMobileDevice() && lightbox.classList.contains("mobile-fullscreen")) {
+    if (!getFullscreenElement() && isTouchOrTabletDevice() && lightbox.classList.contains("mobile-fullscreen")) {
+        lightbox.classList.remove("mobile-fullscreen");
+    }
+});
+
+document.addEventListener("webkitfullscreenchange", () => {
+    if (!getFullscreenElement() && isTouchOrTabletDevice() && lightbox.classList.contains("mobile-fullscreen")) {
         lightbox.classList.remove("mobile-fullscreen");
     }
 });
