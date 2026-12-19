@@ -90,6 +90,16 @@
         "exposure":"2 Stunden"
     },
     {
+        "title": "NGC 1499 – Kaliforniennebel",
+        "image": "images/Kaliforniennebel.png",
+        "description": "Der Kaliforniennebel (NGC 1499) ist ein großer Emissionsnebel im Sternbild Perseus, der seinen Namen seiner auffälligen Form an der Westküste der USA verdankt. Er liegt in rund 1.000 bis 1.500 Lichtjahren Entfernung und erstreckt sich über etwa 100 Lichtjahre. Wie bei vielen Emissionsnebeln wird der Wasserstoff durch energiereiche Strahlung eines nahen, heißen Sterns – hier Xi Persei (Menkib) – ionisiert und zum Leuchten angeregt, vor allem im charakteristischen Rot des Wasserstoff-Alpha-Lichts. Durch seine geringe Flächenhelligkeit wirkt er visuell oft unscheinbar, zeigt auf langen Belichtungen aber feine Filamente und dunkle Staubstrukturen. Entdeckt wurde er 1884 vom amerikanischen Astronomen Edward Emerson Barnard.",
+        "date": "17.12.2026",
+        "location": "",
+        "camera": "ZWO 585 Mc",
+        "telescope": "Skywatcher 72ED",
+        "exposure": "3h"
+    },
+    {
         "title":"M16&M17 – Adler- und Omeganebel",
         "image":"images/Adler Nebel.png",
         "description":"Der Adlernebel und der Omeganebel befinden sich beide im Sternbild Schlange und sind nur etwa 2,5 Grad voneinander entfernt. Sie sind Teil des Sagittarius- Arms der Milchstraße und zählen zu den aktivsten Sternenentstehungsgebieten der Galaxie. Der Adlernebel ist 5700 Lichtjahre entfernt und 70 Lichtjahre groß, der Omeganebel etwa 5200 Lichtjahre entfernt und 40 Lichtjahre groß. Entdeckt wurden beide zwischen 1745 und 1746. Beide sind Emissionsnebel und werden durch junge, heiße Sterne zum Leuchten angeregt. Aufgenommen habe ich dieses Foto in Dänemark, wo es unter einem wahnsinnig schön dunklen Nachthimmel ein leichtes war dieses Bild aufzunehmen. ",
@@ -219,6 +229,26 @@
         "telescope":"Skywatcher 72ED",
         "exposure":"5 Stunden"
     },
+    {
+        "title": "Whirlpool Galaxy (M51)",
+         "image": "images/Whirlpool Galaxy.png",
+        "date": "6.4.2026",
+        "location": "",
+        "telescope": "Skywatcher 72ED",
+        "camera": "ZWO 585 Mc",
+        "exposure": "5h",
+        "description": "Die Whirlpool-Galaxie (Messier 51 / NGC 5194) im Sternbild Jagdhunde gehört zu den bekanntesten Spiralgalaxien am Nachthimmel. Ihre ausgeprägten Spiralarme und Sternentstehungsgebiete sind stark durch die gravitative Wechselwirkung mit der kleineren Begleitgalaxie NGC 5195 geprägt. Je nach Messmethode liegt das System grob im Bereich von rund 23 bis 31 Millionen Lichtjahren Entfernung."
+    },
+    {
+        "title": "Leo-Triplet (M65, M66 & NGC 3628)",
+        "image": "images/Leonid Triple.png",
+        "date": "25.6.2026",
+        "location": "",
+        "telescope": "Skywatcher 72ED",
+        "camera": "ZWO 585 Mc",
+        "exposure": "3h",
+        "description": "Das Leo-Triplet im Sternbild Löwe ist eine kleine, gravitativ gebundene Galaxiengruppe in etwa 35 Millionen Lichtjahren Entfernung, bestehend aus den drei Spiralgalaxien M65, M66 und NGC 3628. Spannend ist, wie unterschiedlich sie durch ihre jeweilige Neigung zu uns wirken: M65 zeigt eine eher schräge, ruhige Spiralstruktur mit feinen Staubbändern. M66 daneben ist deutlich aktiver und leicht verzerrt, das liegt daran, dass sie durch die Schwerkraft ihrer Nachbargalaxien beeinflusst wird, was auch neue Sternentstehungsgebiete anregt. NGC 3628, oft auch Hamburger-Galaxie genannt, blicken wir genau von der Kante entgegen. Dadurch teilt ein markantes, dunkles Staubband ihr leuchtendes Zentrum in zwei Hälften. M65 und M66 wurden bereits 1780 von Charles Messier entdeckt, NGC 3628 folgte 1784 durch William Herschel."
+},
     {
         "title":"Abell 1656 – Coma Cluster",
         "image":"images/Abell1656.png",
